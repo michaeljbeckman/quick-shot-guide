@@ -1,0 +1,3 @@
+// Committed. Signing details come from Local.xcconfig, which Tools/make-local-xcconfig.sh
+// writes on each Mac and git ignores, so no team ID is ever committed.
+#include? "../Local.xcconfig"

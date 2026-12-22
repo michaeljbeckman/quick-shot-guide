@@ -1,0 +1,26 @@
+# Xcode / Swift build output
+build/
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+Packages/QuickShotGuideKit/.build/
+Packages/QuickShotGuideKit/Package.resolved
+
+# Local only
+.DS_Store
+.env*
+Tools/.venv/
+_to_delete/
+Local.xcconfig
+SelfTestResults/
+
+# Made by XcodeGen from project.yml
+QuickShotGuide.xcodeproj/

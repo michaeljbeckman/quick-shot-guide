@@ -1,0 +1,22 @@
+[
+  {"id": 1, "screen": "Harbor Mail, toolbar", "spoken": "Okay so um first you're gonna click the new message button, it's the little pencil up in the top left."},
+  {"id": 2, "screen": "Harbor Mail, compose window", "spoken": "And then just type the person's email address in the To field, uh, the one at the top."},
+  {"id": 3, "screen": "Harbor Mail, attach menu", "spoken": "Click the paper clip, the the paper clip icon, and pick the file you want to attach."},
+  {"id": 4, "screen": "System Settings, sidebar", "spoken": "So open System Settings and then in the sidebar on the left you want to click Wi-Fi."},
+  {"id": 5, "screen": "System Settings, Wi-Fi pane", "spoken": "Um turn the Wi-Fi switch on if it's not already on, it should go blue."},
+  {"id": 6, "screen": "Finder, sidebar", "spoken": "In Finder go to the sidebar and click Downloads, that's where everything you downloaded ends up."},
+  {"id": 7, "screen": "Finder, context menu", "spoken": "Right click on the file, well, control click if you don't have a mouse, and choose Rename."},
+  {"id": 8, "screen": "Ledgerly, invoices list", "spoken": "Uh so here in Ledgerly you click Invoices at the top, like, the second tab."},
+  {"id": 9, "screen": "Ledgerly, new invoice", "spoken": "Click New Invoice and and fill in the customer name, the date fills in by itself."},
+  {"id": 10, "screen": "Ledgerly, line items", "spoken": "Then add a line item, so you type what it's for and the amount, and hit tab to go to the next one."},
+  {"id": 11, "screen": "Ledgerly, send dialog", "spoken": "When you're done you click Send, and okay it'll ask you to confirm, just click Send again."},
+  {"id": 12, "screen": "Sundial Calendar, week view", "spoken": "Okay so to make an event you just double click on the time you want in the week view."},
+  {"id": 13, "screen": "Sundial Calendar, event editor", "spoken": "Type a name for the event, um, and then set the end time, it defaults to an hour."},
+  {"id": 14, "screen": "Sundial Calendar, repeat menu", "spoken": "If it happens every week, click Repeat and choose Every Week from the list."},
+  {"id": 15, "screen": "Paperclip Notes, sidebar", "spoken": "So in Paperclip Notes, uh, click the plus at the bottom of the sidebar to make a new folder."},
+  {"id": 16, "screen": "Paperclip Notes, share sheet", "spoken": "To share a note you click the share button, the square with the arrow, and then pick Copy Link."},
+  {"id": 17, "screen": "System Settings, Displays", "spoken": "Go to Displays and and drag the slider to make the text bigger, it's called, um, larger text."},
+  {"id": 18, "screen": "Finder, Get Info", "spoken": "Select the folder and press command I, that opens the Get Info window."},
+  {"id": 19, "screen": "Harbor Mail, rules", "spoken": "So you want to go to Settings, then Rules, and then like click Add Rule at the bottom."},
+  {"id": 20, "screen": "Ledgerly, export", "spoken": "Last thing, click Export, choose CSV, and it saves it to your Downloads folder, that's it."}
+]

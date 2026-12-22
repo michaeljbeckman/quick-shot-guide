@@ -1,0 +1,158 @@
+name: QuickShotGuide
+options:
+  bundleIdPrefix: com.lunarpebble
+  deploymentTarget:
+    macOS: "26.0"
+    iOS: "26.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: YES
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "43"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+packages:
+  QuickShotGuideKit:
+    path: Packages/QuickShotGuideKit
+targets:
+  QuickShotGuide:
+    type: application
+    platform: macOS
+    sources:
+      - path: QuickShotGuide
+      - path: Fixtures/spoken-captions.json
+        buildPhase: resources
+    dependencies:
+      - package: QuickShotGuideKit
+      # 1.2: the guide helper assistants start, embedded at Contents/MacOS/quick-shot-guide-helper, with the app group
+      # entitlement below. Off in 1.1 (Features.assistantHelper); the QuickShotGuideHelper target still builds on its own.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lunarpebble.quickshotguide
+        PRODUCT_NAME: QuickShotGuide
+        # The Mac app is a version ahead: 1.0 shipped without the six looks. iPhone and iPad start at 1.0.
+        MARKETING_VERSION: "1.1"
+        CODE_SIGN_ENTITLEMENTS: QuickShotGuide/Resources/QuickShotGuide.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Quick Shot Guide
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Lunar Pebble LLC"
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Quick Shot Guide listens while you describe a step so it can write the caption."
+        INFOPLIST_KEY_NSScreenCaptureUsageDescription: "Quick Shot Guide captures the window you click while recording, or the part of the screen you drag over, to use as a step in your guide."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  QuickShotGuideHelper:
+    type: tool
+    platform: macOS
+    sources:
+      - path: QuickShotGuideHelper
+        excludes:
+          - "*.entitlements"
+    settings:
+      base:
+        PRODUCT_NAME: quick-shot-guide-helper
+        PRODUCT_BUNDLE_IDENTIFIER: com.lunarpebble.quickshotguide.guides
+        CODE_SIGN_ENTITLEMENTS: QuickShotGuideHelper/QuickShotGuideHelper.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        SKIP_INSTALL: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        GENERATE_INFOPLIST_FILE: YES
+  # iPhone and iPad. Shares QuickShotGuideKit and the dictation code with the Mac app.
+  QuickShotGuideMobile:
+    type: application
+    platform: iOS
+    sources:
+      - path: QuickShotGuideMobile
+      - path: QuickShotGuide/Dictation
+    dependencies:
+      - package: QuickShotGuideKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lunarpebble.quickshotguide
+        PRODUCT_NAME: QuickShotGuideMobile
+        # iPhone and iPad 1.1, matching the Mac: one suite. Adds "Add Screenshot to Quick Shot Guide" for the Action button and Back Tap.
+        MARKETING_VERSION: "1.1"
+        # iPhone/iPad 1.1 (44): no button before Apple's Photos prompt (5.1.1(iv)). The Mac stays at 43 (in review).
+        CURRENT_PROJECT_VERSION: "44"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        ENABLE_HARDENED_RUNTIME: NO
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Quick Shot Guide
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Quick Shot Guide listens while you describe a step so it can write the caption."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Quick Shot Guide turns what you say into the caption for each step, on this device."
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Quick Shot Guide stacks the screenshots you take so you can talk through them. It reads screenshots only, and nothing leaves this device."
+  QuickShotGuideMobileUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: QuickShotGuideMobileUITests
+    dependencies:
+      - target: QuickShotGuideMobile
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lunarpebble.quickshotguide.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: QuickShotGuideMobile
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        CODE_SIGN_STYLE: Automatic
+  QuickShotGuideTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: QuickShotGuideTests
+    dependencies:
+      - target: QuickShotGuide
+      - package: QuickShotGuideKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lunarpebble.quickshotguide.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/QuickShotGuide.app/Contents/MacOS/QuickShotGuide"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  QuickShotGuide:
+    build:
+      targets:
+        QuickShotGuide: all
+        QuickShotGuideTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - QuickShotGuideTests
+    archive:
+      config: Release
+  QuickShotGuideMobile:
+    build:
+      targets:
+        QuickShotGuideMobile: all
+        QuickShotGuideMobileUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - QuickShotGuideMobileUITests
